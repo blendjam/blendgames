@@ -7,7 +7,7 @@ export const defaultGames: GameDefinition[] = [
     id: "kodewords",
     name: "KodeWords",
     description: "A fast-paced word guessing party game.",
-    thumbnail: "https://games.sanketlamsal.com.np/kodewords-thumbnail.png",
+    thumbnail: "https://games.sanketlamsal.com.np/catalog/kodewords-thumbnail.png",
     launchMode: "redirect",
     url: "https://kodewords.pages.dev",
   },
