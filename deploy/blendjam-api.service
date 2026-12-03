@@ -1,0 +1,45 @@
+# /etc/systemd/system/blendjam-api.service
+# The catalog API behind nginx. Installed by ./deploy_api.sh.
+[Unit]
+Description=blendjam catalog API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=blendjam
+Group=blendjam
+WorkingDirectory=/opt/blendjam-api
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=8787
+Environment=DATA_DIR=/var/lib/blendjam
+# ADMIN_PASSWORD and SESSION_SECRET live here (root-only, 600).
+EnvironmentFile=/etc/blendjam/api.env
+# Needs Node 20 or newer. If node lives somewhere else (nvm, /usr/local/bin), change this path.
+ExecStart=/usr/bin/node /opt/blendjam-api/index.mjs
+Restart=on-failure
+RestartSec=3
+
+# /var/lib/blendjam: catalog.json, public-catalog.json, uploads/, backups/.
+# 0755 so nginx can serve public-catalog.json as the fallback catalog.
+StateDirectory=blendjam
+StateDirectoryMode=0755
+UMask=0022
+
+# Hardening: the service can only write to its state directory.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

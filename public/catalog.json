@@ -1,0 +1,598 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-03T06:49:51.489Z",
+  "site": {
+    "studioName": "blendjam",
+    "ownerName": "Sanket Lamsal",
+    "headline": "Tiny studio. Mighty games.",
+    "intro": "blendjam cooks up party games for game night, brain-teasing puzzles for your pocket and squishy 3D worlds made in Blender.",
+    "about": "Hi! I'm the person behind blendjam, a tiny indie studio from Nepal that blends game design with 3D art.\n\nI build party games you can play with a room full of friends straight from the browser, logic puzzles and idle games for Android, and little experiments for game jams.\n\nWhen I'm not shipping games I'm in Blender sculpting characters, animating products and making motion graphics. Every game here gets that same 3D love: chunky shapes, bright colours and a lot of polish.",
+    "email": "slamsal2000@gmail.com",
+    "commissionsOpen": true,
+    "youtubeChannelId": "UCaOA6V-BEwTI7XP98g9GLEQ",
+    "tools": [
+      "Godot",
+      "Defold",
+      "Blender"
+    ],
+    "socials": [
+      {
+        "platform": "playstore",
+        "url": "https://play.google.com/store/apps/dev?id=5924632279025801891",
+        "label": "Google Play",
+        "handle": "blendjam"
+      },
+      {
+        "platform": "itch",
+        "url": "https://blendjam.itch.io/",
+        "label": "itch.io",
+        "handle": "blendjam"
+      },
+      {
+        "platform": "artstation",
+        "url": "https://www.artstation.com/slamsal",
+        "label": "ArtStation",
+        "handle": "slamsal"
+      },
+      {
+        "platform": "instagram",
+        "url": "https://www.instagram.com/blendjam/",
+        "label": "Instagram",
+        "handle": "@blendjam"
+      },
+      {
+        "platform": "youtube",
+        "url": "https://www.youtube.com/@blendjams",
+        "label": "YouTube",
+        "handle": "@blendjams"
+      }
+    ]
+  },
+  "games": [
+    {
+      "id": "piston-puzzle",
+      "name": "Piston Puzzle",
+      "tagline": "Brain teaser with pistons: light the lamp in 100 relaxing, offline logic puzzles",
+      "description": "Every lamp needs power. Fire the pistons, push the lamp onto the spark and light it up in 100 clever logic puzzles. One wrong push and it is stuck for good.\n\nPiston Puzzle is a box-pushing logic puzzle game with a twist: you never move a character. You tap pistons, and each one shoves whatever is in front of it: blocks, other pistons, or the lamp itself. It sounds simple, but every level hides a right order of moves. Plan ahead, think a few pushes forward, and light the lamp in as few moves as you can.\n\nHOW TO PLAY\n• Tap a piston to extend or retract it\n• Push the lamp onto the spark to power it and clear the level\n• Pistons push blocks, other pistons and the lamp\n• Solve it in the fewest moves to earn all 3 stars\n• Took a wrong turn? Undo a move or restart the level\n\n100 LOGIC PUZZLES IN 10 CHAPTERS\n• Starts gentle, then grows into real brain teasers\n• New mechanics keep arriving: sticky pistons that pull things back, double pistons, spring pistons, anchored pistons, sticky blocks and slippery ice\n• Later levels have two sparks to power at once\n• Every level is checked by a solver, so each one has a clean solution\n\nRELAXING, AT YOUR OWN PACE\n• No time limits: think about each move as long as you like\n• Short levels for a coffee break, or a long session on the couch\n• Satisfying piston animations and sound\n• Simple one-tap controls\n\nDAILY REWARDS\n• A daily gift with a 7-day calendar\n• Earn coins and stars as you clear levels\n• A star chest opens every 12 stars\n\nPLAY OFFLINE\nLevels and progress are saved on your phone, so this offline puzzle game works without wifi. No account or sign-up needed.\n\nMADE FOR PUZZLE FANS\nIf you enjoy push box puzzles, sliding block puzzles and brain games where every move counts, Piston Puzzle is made for you.\n\nPiston Puzzle is free to play and supported by ads: an occasional ad between levels, plus optional rewarded ads for extra undos, hearts and coins.\n\nCan you light every lamp?\n\nQuestions or feedback? Write to slamsal2000@gmail.com",
+      "genre": "Puzzle",
+      "tags": [
+        "mobile",
+        "puzzle",
+        "web"
+      ],
+      "cover": "https://play-lh.googleusercontent.com/yNJPlBhVJoxljHK5bvSeW2t7ZNZ2GVll7qqH1c_uRCQ1fSG2e3d3aMT_k3-75M3LTGjcfQtW-jgLvRKS3qDf2w=w1024-h500",
+      "icon": "https://play-lh.googleusercontent.com/i4LNK6mIY5Nhs7qmOQNndYgr2w89NycNOBWco0ZMrXScwOFuCbugeoqdo9ahj4btwu-mSGUc5bljsG6Wi5Aazw=s512",
+      "screenshots": [
+        "https://play-lh.googleusercontent.com/pcsb/AEecpha74hi2r_vQBlUTFxfYebSyePVBLhASpUVXajJDrX0ccT90TQudI1HkNQir4-w_wMlyrJ7qZoS10VDaqlFUb0qzfiBO25o=h720",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphZFcVHrNGpSstihHTjQ42mJkqKeDCr7zrsCxU42qTy1M84UJB6cri-h3SlBFb97gsGqETlUGkSjVq_NKhsXRcuuw4rHrW8=h720",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphYx8LPNV6jGWK2spQsvgb85uwiWzA46EnaXAnfOL_6uwQITXG_jqA7YM6j8vNkMzornVQF_IpNVuEgFdO7lqIhY6YoaK0w=h720",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphZOtm0hKxoLozZR80ZWaEPYOjcBo5qVj78kpKWmadogoCZg6q69MRqfSa8ZVlRyGSxWD-ticPzQBJYrP2j20ixmiz6yAQ=h720",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphaOyNYxoNDh4NulkND2Oeo_BpJF9pNT2fQG2G9Vry-p1FvmkJoYIDEE8L3Fs0CMvT2P29uBh_aV8FroRLHXIfySmbZi5A=h720",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphYkGm362fL0fvUJDHA4HIq-l9nYHbBWOVBNKmys906gUyHTdFmO8xHApUyW24RmPVnLt4MZsd_N3_j1IJjoF80t2RWTNRzG=h720",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphYBuaJDhcEoYE5dvh4UckSSR8i47i1-me_xOdruD0VGW7kFMsNNFcb2zXVF49kkdHLmicyVtIS754JpQc_NGQbkUTaS4G4=h720",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphYzouWqr8xcWeu4vCpqPtM8Pur_ptVExeWvtZGj_KMV5nOladRQ7GjcaCf15RPi-Wrgi9MiMG4uVejo46Q70vQDNRBsJw=h720",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphbU_7A9EGpKgcJTCxL-HGSmYFwqLmF2xCICdKUF1gYRgj8u3aKwYgSIKDlIr2dbuCx7k0fjwZUoZSq1uJzfzvHDyh35kOW-=h720",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphYVAZpJ8w1xWwT4XliHVB2I519uZq4xXsoYWfdTieibZwo4rXkoCBnumGjDXI-Fs19y7Dy0rWzcCjO6Gg659xGuC8gmWZP6=h720"
+      ],
+      "trailer": "7Qd_wezMTl4",
+      "play": {
+        "mode": "redirect",
+        "url": "https://blendjam.itch.io/piston-puzzle"
+      },
+      "links": [
+        {
+          "platform": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.blendjam.pistonpuzzle",
+          "label": ""
+        },
+        {
+          "platform": "itch",
+          "url": "https://blendjam.itch.io/piston-puzzle",
+          "label": ""
+        }
+      ],
+      "status": "released",
+      "featured": true,
+      "hidden": false,
+      "accent": "#207ac8",
+      "engine": "Godot",
+      "players": "1 player",
+      "rating": null,
+      "downloads": "100+",
+      "sources": [
+        {
+          "kind": "playstore",
+          "ref": "com.blendjam.pistonpuzzle"
+        },
+        {
+          "kind": "itch",
+          "ref": "https://blendjam.itch.io/piston-puzzle"
+        }
+      ],
+      "createdAt": "2026-12-03T06:49:49.664Z",
+      "updatedAt": "2026-12-03T06:49:51.488Z"
+    },
+    {
+      "id": "coder-life",
+      "name": "Coder Life",
+      "tagline": "Ship code, dodge burnout and decorate your cozy room on the way to retirement.",
+      "description": "Write code, earn cash, and try to retire a millionaire without burning out.\n\nCoder Life is a cozy idle life sim about being a software developer. Tap to ship code, watch the money roll in, and juggle your mood, energy and health on the way from intern to principal engineer.\n\nBUILD YOUR COZY CODER LIFE\n- Tap Ship Code to earn, and let your salary tick while you work\n- Get promoted, switch jobs, survive layoffs and job hunts\n- Invest your savings and watch them grow every night\n\nLIFE HAPPENS. YOU CHOOSE.\n- Dozens of random events: outages at 3 AM, pizza Fridays, surprise birthdays, a stray cat at the door, your parents dropping by\n- Every choice shows what it costs and what you gain\n- Stories continue: adopt the cat, fall in love, go viral with your side project\n- Rare golden events with big stakes\n\nPLAY TO FEEL GOOD\n- Hit the gym in 3D: deadlifts, bench press and treadmill runs\n- Pour the perfect coffee, squash bugs during an outage, catch falling pizza\n- Stretch your wrists and put in your eye drops before the dry eyes kick in\n- Every mini-game can be skipped\n\nDECORATE YOUR ROOM\n- Rubber duck, RGB keyboard, fairy lights, a bean bag, an espresso machine and more\n- Upgrade your bed for better sleep and adopt a cat who naps by it\n- Day turns to night in a soft, hand-crafted 3D room\n\nCOLLECT EVERY STORY\n- Every event you meet goes into your sticker Journal\n- Unlock every outcome across runs\n\nNo timers to wait on, no pressure: play in short sessions and make your own coder life.",
+      "genre": "Simulation",
+      "tags": [
+        "mobile",
+        "simulation",
+        "web",
+        "developer",
+        "idle"
+      ],
+      "cover": "https://play-lh.googleusercontent.com/pcsb/AEecphZO5lX8TYYggaUdrYqd4Y_Rns886_kLYT40FfYdhrjsDyVyw5ArHvNOprjYYFiy5JD-8rmBZa0fm6fjT_Y6RKAOoxyheSw=w1024-h500",
+      "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphaDLWhDCLdOHCNQDzQWSpRxglaPMCaG5GwqUVZ5jzsbJgw_z90cay5-sOmYvRB7PDtA6pclNcnaIYMwi6fFoeFB2uRX38dh=s512",
+      "screenshots": [
+        "https://play-lh.googleusercontent.com/pcsb/AEecphYp5UMo_lTi6PHEtc3cyUz2iLEU2mOxVF5ypLwGQDx7Fc4tApn0LoubAwz1pkRsSJTt68Sk-kM7g57wKfJePdpRgdlrMnQ=h720",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphaKxVkMMFf_HGFdLjvgAgKX0QPTXpTy2eT0kDEaOAslTddhB0rSgN6hpcGB3Vt0yOZtbw6p7qtgHYxkyL_HemTL2kt3YacA=h720",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphaVnbYPADteuMeANa2xFalFPLFb_6CQTl0KMLPFKKm5hI-6LomoJAqrHgpohwWwYWxOg2vLYs_ht3VKWJ5kmiIW3Ze22IM=h720",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphaZPRT2pNKjsgKbwwhHlWdhovMhZ3uE_-a2BdOQlWZrIEZRIr77_ojy3epdz4UQzkfWB3CUDqHlWW3kVRHlUKZGKm-PwqU=h720",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphbwDbVQBuHdsj1LYx4wCKfxq3y4ocrn9wTy7CaeM2IbKDPt9XTg0QBZsTlyuQFo6kNU3PfQMA0rfxrzksAgw4iS8S-dlA=h720",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphZIS0KnIWwFswWysxTYItW2mMI7QLN9vVFBkrPN7CQPiwavemNFAUDlRy1nIJxqFvssOqHTiBT1QCDMuWeSnGLD7Ti3nQ=h720",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphas2a8gfoNQoAIcVKUbriHClqsESfMpVTkOUIjxiNtvTDDQpgccW-1X6u8GyS8wLZtTyPTWPf4UUeCj88JprVz-VQ3NHpw=h720",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphZoaU7MVFnkJhhoXxax1KoHb0jUm1b8RkFU97CUleCXXmVlst6uCwmM6pchsiLyHOnoikvv02-7nBXddW0t9GWMC3TgZ3I0=h720",
+        "https://play-lh.googleusercontent.com/pcsb/AEecpha3Nr7MF5My4yIs1i62l6K5TCamedT92f6XiUPfCU_SFBO2p2u_vMIT0H9cohQHfogOv_kl68K2b9l_QnQR3sDTbb5Gd-E=h720",
+        "https://play-lh.googleusercontent.com/pcsb/AEecphaOrriz9ZVye2DDjk2zDWJYoszpA5N3U0duFlugo3evGPgKeo0QKuODmp2X-5CzoiZkiluzfQa0F8fiG_KTKSA_UEdRSz4=h720"
+      ],
+      "trailer": "8_mGGjoHEyg",
+      "play": {
+        "mode": "redirect",
+        "url": "https://blendjam.itch.io/developer-simulator"
+      },
+      "links": [
+        {
+          "platform": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.blendjam.coderlife",
+          "label": ""
+        },
+        {
+          "platform": "itch",
+          "url": "https://blendjam.itch.io/developer-simulator",
+          "label": "Developer Simulator"
+        }
+      ],
+      "status": "released",
+      "featured": true,
+      "hidden": false,
+      "accent": "#34366b",
+      "engine": "Godot",
+      "players": "1 player",
+      "rating": null,
+      "downloads": "10+",
+      "sources": [
+        {
+          "kind": "playstore",
+          "ref": "com.blendjam.coderlife"
+        },
+        {
+          "kind": "itch",
+          "ref": "https://blendjam.itch.io/developer-simulator"
+        }
+      ],
+      "createdAt": "2026-12-03T06:49:49.923Z",
+      "updatedAt": "2026-12-03T06:49:51.488Z"
+    },
+    {
+      "id": "kodewords",
+      "name": "KodeWords",
+      "tagline": "A fast-paced word guessing party game.",
+      "description": "An interactive word guessing game for the whole crew. Grab your friends, open it in the browser and start guessing.",
+      "genre": "Party",
+      "tags": [
+        "party",
+        "web",
+        "multiplayer"
+      ],
+      "cover": "/catalog/kodewords-thumbnail.webp",
+      "icon": "",
+      "screenshots": [],
+      "trailer": "",
+      "play": {
+        "mode": "redirect",
+        "url": "https://kodewords.pages.dev/"
+      },
+      "links": [
+        {
+          "platform": "web",
+          "url": "https://kodewords.pages.dev/",
+          "label": ""
+        }
+      ],
+      "status": "released",
+      "featured": true,
+      "hidden": false,
+      "accent": "#ff7a3d",
+      "engine": "",
+      "players": "Group",
+      "rating": null,
+      "downloads": "",
+      "sources": [],
+      "createdAt": "2026-12-03T06:49:51.489Z",
+      "updatedAt": "2026-12-03T06:49:51.489Z"
+    },
+    {
+      "id": "insider",
+      "name": "Insider",
+      "tagline": "A bluffing word game.",
+      "description": "A bluffing word game for your group. Play it right in the browser, no install needed.",
+      "genre": "Party",
+      "tags": [
+        "party",
+        "web",
+        "multiplayer"
+      ],
+      "cover": "/catalog/thumbnail-insider.webp",
+      "icon": "",
+      "screenshots": [],
+      "trailer": "",
+      "play": {
+        "mode": "redirect",
+        "url": "https://insider-69n.pages.dev/"
+      },
+      "links": [
+        {
+          "platform": "web",
+          "url": "https://insider-69n.pages.dev/",
+          "label": ""
+        }
+      ],
+      "status": "released",
+      "featured": true,
+      "hidden": false,
+      "accent": "#a855f7",
+      "engine": "",
+      "players": "Group",
+      "rating": null,
+      "downloads": "",
+      "sources": [],
+      "createdAt": "2026-12-03T06:49:51.489Z",
+      "updatedAt": "2026-12-03T06:49:51.489Z"
+    },
+    {
+      "id": "super-tic-tac-toe",
+      "name": "Super Tic-Tac-Toe",
+      "tagline": "2 Player Tic-Tac-Toe. Try SUPER Tic-Tac-Toe. Challenge your friends.",
+      "description": "Ultimate tic-tac-toe (also known as super tic-tac-toe, meta tic-tac-toe) is a board game composed of nine tic-tac-toe boards arranged in a 3 × 3 grid. Players take turns playing on the smaller tic-tac-toe boards until one of them wins on the larger board. Compared to traditional tic-tac-toe, strategy in this game is conceptually more difficult.",
+      "genre": "Board",
+      "tags": [
+        "mobile",
+        "board",
+        "puzzle",
+        "web",
+        "two-player"
+      ],
+      "cover": "https://play-lh.googleusercontent.com/8KvwDLQDfP9wyJNpVZlc8HUCiaY3FKmoUv1AXAGRcHkU4lmS2YjCU1nUXfBjwsnoh4U6BBcNcncoJQwZjNIdOBY=w1024-h500",
+      "icon": "https://play-lh.googleusercontent.com/BmWS5mIr5hUukBhzPVff6nRGzMqFgPug7xMf4PjUx-BTMOKrTsoi2RBSKTtCtmm1RGadyQj4jXbpuFi5bJxZ=s512",
+      "screenshots": [
+        "https://play-lh.googleusercontent.com/xgtUfrfHL1HWzgGFb9785w4t68-eGkrdglv8bjTHhGgTkd6oImfk_youhrbxjmdvDyDIbfGmLhZk-ZMhBR-6v6k=h720",
+        "https://play-lh.googleusercontent.com/3lyB9eZ_W-RQ6QdS-0w97-Sid-6SLMiC2gTmh8NX1s2lUNPi6t93MJTqTc92-K_GBRntk1FHIQBsS6oNSHPH=h720",
+        "https://play-lh.googleusercontent.com/u-rT8d4uD4zi_IUEISh2QlIcv9mb9Nqpu0SO1Bzty4-4DTnK7cMGBRzb7Ehpcf3ANoGBqlS0bqJfq3MoLLaAfaU=h720",
+        "https://play-lh.googleusercontent.com/rLEGjG-c1t-Ey9afZImhq5Gzns__DFhAlQHujgoecBkyCVctW3gGbeJ1b8MpozCUkF2TjqdZRhMaNlouzpM6OA=h720"
+      ],
+      "trailer": "",
+      "play": {
+        "mode": "redirect",
+        "url": "https://blendjam.itch.io/super-tic-tac-toe"
+      },
+      "links": [
+        {
+          "platform": "android",
+          "url": "https://play.google.com/store/apps/details?id=com.blendjam.superttt",
+          "label": ""
+        },
+        {
+          "platform": "itch",
+          "url": "https://blendjam.itch.io/super-tic-tac-toe",
+          "label": ""
+        }
+      ],
+      "status": "released",
+      "featured": true,
+      "hidden": false,
+      "accent": "#fc6f6f",
+      "engine": "Defold",
+      "players": "2 players",
+      "rating": null,
+      "downloads": "50+",
+      "sources": [
+        {
+          "kind": "playstore",
+          "ref": "com.blendjam.superttt"
+        },
+        {
+          "kind": "itch",
+          "ref": "https://blendjam.itch.io/super-tic-tac-toe"
+        }
+      ],
+      "createdAt": "2026-12-03T06:49:49.673Z",
+      "updatedAt": "2026-12-03T06:49:51.488Z"
+    },
+    {
+      "id": "spyspot",
+      "name": "Spyspot",
+      "tagline": "Find the spy before the spy finds the place.",
+      "description": "A bluffing game where everyone knows the secret location, except the spy. Question each other to sniff out the spy, while the spy tries to guess the place without blowing their cover.",
+      "genre": "Party",
+      "tags": [
+        "party",
+        "web",
+        "multiplayer"
+      ],
+      "cover": "/catalog/thumbnail-spyspot.webp",
+      "icon": "",
+      "screenshots": [],
+      "trailer": "",
+      "play": {
+        "mode": "redirect",
+        "url": "https://spyspot.pages.dev/"
+      },
+      "links": [
+        {
+          "platform": "web",
+          "url": "https://spyspot.pages.dev/",
+          "label": ""
+        }
+      ],
+      "status": "released",
+      "featured": false,
+      "hidden": false,
+      "accent": "#14b8a6",
+      "engine": "",
+      "players": "Group",
+      "rating": null,
+      "downloads": "",
+      "sources": [],
+      "createdAt": "2026-12-03T06:49:51.489Z",
+      "updatedAt": "2026-12-03T06:49:51.489Z"
+    },
+    {
+      "id": "sumo",
+      "name": "Sumo",
+      "tagline": "A brain-teasing card game.",
+      "description": "A brain-teasing card game to play with friends, right in the browser.",
+      "genre": "Party",
+      "tags": [
+        "party",
+        "web",
+        "multiplayer"
+      ],
+      "cover": "/catalog/thumbnail-sumo.webp",
+      "icon": "",
+      "screenshots": [],
+      "trailer": "",
+      "play": {
+        "mode": "redirect",
+        "url": "https://sumo.pages.dev/"
+      },
+      "links": [
+        {
+          "platform": "web",
+          "url": "https://sumo.pages.dev/",
+          "label": ""
+        }
+      ],
+      "status": "released",
+      "featured": false,
+      "hidden": false,
+      "accent": "#ef4444",
+      "engine": "",
+      "players": "Group",
+      "rating": null,
+      "downloads": "",
+      "sources": [],
+      "createdAt": "2026-12-03T06:49:51.489Z",
+      "updatedAt": "2026-12-03T06:49:51.489Z"
+    },
+    {
+      "id": "blob-master",
+      "name": "Blob Master",
+      "tagline": "A two-player strategy game, still cooking in the jam jar.",
+      "description": "",
+      "genre": "Strategy",
+      "tags": [
+        "web",
+        "strategy",
+        "two-player"
+      ],
+      "cover": "https://img.itch.zone/aW1nLzI1NDcyNzIwLnBuZw==/original/ElFCtO.png",
+      "icon": "",
+      "screenshots": [
+        "https://img.itch.zone/aW1nLzI1NDcyNzIwLnBuZw==/original/ElFCtO.png"
+      ],
+      "trailer": "",
+      "play": {
+        "mode": "redirect",
+        "url": "https://blendjam.itch.io/blob-master"
+      },
+      "links": [
+        {
+          "platform": "itch",
+          "url": "https://blendjam.itch.io/blob-master",
+          "label": ""
+        }
+      ],
+      "status": "in-development",
+      "featured": false,
+      "hidden": false,
+      "accent": "#14b8a6",
+      "engine": "Defold",
+      "players": "2 players",
+      "rating": null,
+      "downloads": "",
+      "sources": [
+        {
+          "kind": "itch",
+          "ref": "https://blendjam.itch.io/blob-master"
+        }
+      ],
+      "createdAt": "2026-12-03T06:49:51.487Z",
+      "updatedAt": "2026-12-03T06:49:51.487Z"
+    }
+  ],
+  "artworks": [
+    {
+      "id": "meet-mr-momo",
+      "title": "Meet Mr. Momo",
+      "kind": "youtube",
+      "youtubeId": "himIud4ul-o",
+      "image": "https://i.ytimg.com/vi/himIud4ul-o/hqdefault.jpg",
+      "link": "https://www.youtube.com/watch?v=himIud4ul-o",
+      "description": "Say hi to Mr. Momo, a new blendjam character.",
+      "tools": [],
+      "featured": true,
+      "hidden": false,
+      "createdAt": "2026-12-03T06:49:51.489Z",
+      "updatedAt": "2026-12-03T06:49:51.489Z"
+    },
+    {
+      "id": "say-hello-to-mr-momo",
+      "title": "Say hello to Mr. Momo",
+      "kind": "youtube",
+      "youtubeId": "tQaokYevQXM",
+      "image": "https://i.ytimg.com/vi/tQaokYevQXM/hqdefault.jpg",
+      "link": "https://www.youtube.com/watch?v=tQaokYevQXM",
+      "description": "",
+      "tools": [],
+      "featured": false,
+      "hidden": false,
+      "createdAt": "2026-12-03T06:49:51.489Z",
+      "updatedAt": "2026-12-03T06:49:51.489Z"
+    },
+    {
+      "id": "car-showcase-animation",
+      "title": "Car showcase animation",
+      "kind": "youtube",
+      "youtubeId": "mTYdPDEAf_g",
+      "image": "https://i.ytimg.com/vi/mTYdPDEAf_g/hqdefault.jpg",
+      "link": "https://www.youtube.com/watch?v=mTYdPDEAf_g",
+      "description": "A car showcase animation made in Blender.",
+      "tools": [
+        "Blender"
+      ],
+      "featured": true,
+      "hidden": false,
+      "createdAt": "2026-12-03T06:49:51.489Z",
+      "updatedAt": "2026-12-03T06:49:51.489Z"
+    },
+    {
+      "id": "batman-animation",
+      "title": "Batman animation",
+      "kind": "youtube",
+      "youtubeId": "stf7teeckLM",
+      "image": "https://i.ytimg.com/vi/stf7teeckLM/hqdefault.jpg",
+      "link": "https://www.youtube.com/watch?v=stf7teeckLM",
+      "description": "A Batman animation made in Blender.",
+      "tools": [
+        "Blender"
+      ],
+      "featured": true,
+      "hidden": false,
+      "createdAt": "2026-12-03T06:49:51.489Z",
+      "updatedAt": "2026-12-03T06:49:51.489Z"
+    },
+    {
+      "id": "geometry-nodes-showcase",
+      "title": "Geometry Nodes showcase",
+      "kind": "youtube",
+      "youtubeId": "GoGuok9zMs4",
+      "image": "https://i.ytimg.com/vi/GoGuok9zMs4/hqdefault.jpg",
+      "link": "https://www.youtube.com/watch?v=GoGuok9zMs4",
+      "description": "A showcase of Blender Geometry Nodes.",
+      "tools": [
+        "Blender",
+        "Geometry Nodes"
+      ],
+      "featured": true,
+      "hidden": false,
+      "createdAt": "2026-12-03T06:49:51.489Z",
+      "updatedAt": "2026-12-03T06:49:51.489Z"
+    },
+    {
+      "id": "product-animation-school-id-cards",
+      "title": "Product animation: school ID cards",
+      "kind": "youtube",
+      "youtubeId": "wgTjDx0W59A",
+      "image": "https://i.ytimg.com/vi/wgTjDx0W59A/hqdefault.jpg",
+      "link": "https://www.youtube.com/watch?v=wgTjDx0W59A",
+      "description": "Product animation for school ID cards.",
+      "tools": [
+        "Blender"
+      ],
+      "featured": false,
+      "hidden": false,
+      "createdAt": "2026-12-03T06:49:51.489Z",
+      "updatedAt": "2026-12-03T06:49:51.489Z"
+    },
+    {
+      "id": "motion-graphics-day-1",
+      "title": "Motion graphics (Day 1)",
+      "kind": "youtube",
+      "youtubeId": "eyy-pl52VWA",
+      "image": "https://i.ytimg.com/vi/eyy-pl52VWA/hqdefault.jpg",
+      "link": "https://www.youtube.com/watch?v=eyy-pl52VWA",
+      "description": "",
+      "tools": [
+        "Blender"
+      ],
+      "featured": false,
+      "hidden": false,
+      "createdAt": "2026-12-03T06:49:51.489Z",
+      "updatedAt": "2026-12-03T06:49:51.489Z"
+    },
+    {
+      "id": "pov-you-use-blender-to-animate",
+      "title": "POV: you use Blender to animate",
+      "kind": "youtube",
+      "youtubeId": "CGlY1qC_2U4",
+      "image": "https://i.ytimg.com/vi/CGlY1qC_2U4/hqdefault.jpg",
+      "link": "https://www.youtube.com/watch?v=CGlY1qC_2U4",
+      "description": "",
+      "tools": [
+        "Blender"
+      ],
+      "featured": false,
+      "hidden": false,
+      "createdAt": "2026-12-03T06:49:51.489Z",
+      "updatedAt": "2026-12-03T06:49:51.489Z"
+    },
+    {
+      "id": "learning-sculpting-day-1",
+      "title": "Learning sculpting (Day 1)",
+      "kind": "youtube",
+      "youtubeId": "yNfzIDj9ajQ",
+      "image": "https://i.ytimg.com/vi/yNfzIDj9ajQ/hqdefault.jpg",
+      "link": "https://www.youtube.com/watch?v=yNfzIDj9ajQ",
+      "description": "",
+      "tools": [
+        "Blender",
+        "Sculpting"
+      ],
+      "featured": false,
+      "hidden": false,
+      "createdAt": "2026-12-03T06:49:51.489Z",
+      "updatedAt": "2026-12-03T06:49:51.489Z"
+    },
+    {
+      "id": "learning-sculpting-day-2",
+      "title": "Learning sculpting (Day 2)",
+      "kind": "youtube",
+      "youtubeId": "7KU9waZE61A",
+      "image": "https://i.ytimg.com/vi/7KU9waZE61A/hqdefault.jpg",
+      "link": "https://www.youtube.com/watch?v=7KU9waZE61A",
+      "description": "",
+      "tools": [
+        "Blender",
+        "Sculpting"
+      ],
+      "featured": false,
+      "hidden": false,
+      "createdAt": "2026-12-03T06:49:51.489Z",
+      "updatedAt": "2026-12-03T06:49:51.489Z"
+    }
+  ]
+}

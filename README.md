@@ -1,75 +1,129 @@
-# React + TypeScript + Vite
+# blendjam: games.sanketlamsal.com.np
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The blendjam studio site: party games, Android games and 3D art, plus an admin
+panel ("Jam Kitchen") for keeping the catalog up to date.
 
-Currently, two official plugins are available:
+| Path | What's there |
+| --- | --- |
+| `/` | Hero, featured games, studio numbers, 3D art teaser |
+| `/games` | Every game, with filters (party, mobile, browser, Poki…) and search |
+| `/games/:id` | Game page: store buttons, trailer, screenshots, facts |
+| `/play/:id` | Full-screen player for games hosted as an iframe |
+| `/art` | 3D work: showreel, gallery, commissions |
+| `/about` | The studio and the toolbox |
+| `/admin` | Admin panel (password protected) |
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The site is a Vite + React app. The catalog (games, artworks, site settings)
+comes from a small Node API in `server/` that has no npm dependencies and stores
+everything as JSON on disk.
 
-## React Compiler
+## Run it locally
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+npm install --legacy-peer-deps      # see "Known issues" for why the flag is needed
+cp server/.env.example server/.env  # then set ADMIN_PASSWORD
+npm run dev:api                     # API on http://127.0.0.1:8787
+npm run dev                         # site on http://localhost:5173 (proxies /api and /uploads)
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Open http://localhost:5173/admin and log in with `ADMIN_PASSWORD`. Local data is
+written to `server/data/`, which git ignores.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+If the API isn't running, the site still works: it falls back to
+`public/catalog.json`.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Admin panel
 
-```
+- **Games**: reorder, feature, hide, edit, delete. "Sync" re-imports a game from
+  its stores; "Sync all" does every game.
+- **Import**: paste a link and the game is filled in for you.
+  - **Google Play**: an app link, a package name, or your developer page (imports
+    every app). Brings in the icon, feature graphic, screenshots, description,
+    rating, installs and trailer.
+  - **itch.io**: a game page or your profile. Detects HTML5 builds, which can then
+    be played on this site.
+  - **Poki & any link**: reads the page's title, image and description.
+  - **YouTube**: a video for the 3D art gallery.
+
+  If the import matches a game you already have, you can merge it in. Google Play
+  wins over itch.io, which wins over a plain link, and games you created by hand
+  only get their empty fields filled.
+- **3D Art**: add YouTube videos (or pick from your latest uploads) and images.
+- **Site & socials**: headline, intro, toolbox, social links, commissions status.
+- **Backup**: download the catalog as JSON, or restore one. Restore also accepts
+  the old `games.json` format.
+
+### Poki games
+
+Poki has no public API that lists a developer's games, so they can't be fetched
+automatically. When a game goes live on Poki, paste its `poki.com` link into
+**Import → Poki & any link**. It's added as a "Play on Poki" link: Poki usually
+asks for web exclusivity, so link out to Poki rather than hosting the same build
+here.
+
+## Deploying to OCI
+
+Both pieces go to the same server, so the site and the API share one origin.
+
+| Piece | Where on the server | Deploy with |
+| --- | --- | --- |
+| Static site (`build/`) | `/var/www/games/blendgames` | `npm run deploy:oci` |
+| API (`server/`) | `/opt/blendjam-api`, systemd unit `blendjam-api` | `npm run deploy:api` |
+| Catalog data, uploads, backups | `/var/lib/blendjam` | not touched by deploys |
+
+Both scripts use the ssh alias `oci`. To use another host, run them with
+`HOST=user@ip`.
+
+### One-time setup
+
+1. Install Node 20 or newer system-wide on the server, e.g. from
+   [NodeSource](https://github.com/nodesource/distributions). The service can't
+   use an nvm install under a home folder.
+2. Run `npm run deploy:api`. The first run creates the `blendjam` user, installs
+   the systemd unit, and writes `/etc/blendjam/api.env` with a random
+   `SESSION_SECRET`.
+3. On the server, set `ADMIN_PASSWORD` (10+ characters) with
+   `sudo nano /etc/blendjam/api.env`, then run `npm run deploy:api` again.
+4. Merge the locations from `deploy/nginx-games.conf` into the site's nginx
+   server block (keep your TLS lines), then run
+   `sudo nginx -t && sudo systemctl reload nginx`.
+5. Run `npm run deploy:oci` to publish the site.
+
+On first start the API seeds its catalog from `public/catalog.json`. After that,
+`/var/lib/blendjam/catalog.json` is the source of truth. Every save also keeps a
+timestamped backup (the last 30) in `/var/lib/blendjam/backups/`.
+
+### Day to day
+
+- **New game or edit**: use `/admin`. No deploy needed.
+- **Site code changed**: `npm run deploy:oci`.
+- **API code changed**: `npm run deploy:api`.
+- **Logs**: `sudo journalctl -u blendjam-api -f`.
+
+From time to time, download a backup from the admin panel and save it as
+`public/catalog.json`. That keeps the fallback copy and the seed current.
+
+## Configuration
+
+API (`server/.env` locally, `/etc/blendjam/api.env` on the server):
+
+| Variable | |
+| --- | --- |
+| `ADMIN_PASSWORD` | Required, 10+ characters. Changing it logs out every session. |
+| `SESSION_SECRET` | Signs admin sessions. If it isn't set, every restart logs you out. |
+| `DATA_DIR` | Where the catalog lives (default `server/data`, `/var/lib/blendjam` on the server). |
+| `PORT` / `HOST` | Default `8787` / `127.0.0.1`. |
+| `CORS_ORIGINS` | Other origins allowed to read `GET /api/catalog`, comma separated. |
+
+Site: `VITE_API_BASE` points the public pages at an API on another origin. The
+admin panel and uploaded images expect the API on the same origin, which is how
+the nginx config sets it up.
+
+## Known issues
+
+- `npm run lint` crashes because `typescript-eslint` 8.47 doesn't support
+  ESLint 10, which was already the case before this redesign. The same conflict
+  is why `npm install` needs `--legacy-peer-deps`. To fix it, upgrade
+  `typescript-eslint` once a release supports ESLint 10, or pin `eslint` to 9.
+- ArtStation blocks automated requests, so ArtStation pieces can't be imported.
+  Upload the renders or add them by link in **3D Art**.

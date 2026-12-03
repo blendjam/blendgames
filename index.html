@@ -2,12 +2,38 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>blendgames</title>
+    <title>blendjam · Tiny studio. Mighty games.</title>
+    <meta
+      name="description"
+      content="blendjam makes party games for game night, puzzle games for Android and 3D art in Blender. Play in your browser, on Google Play and on itch.io."
+    />
+    <meta name="theme-color" content="#2557e0" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/brand/favicon-64.png" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" as="image" href="/brand/mascot.webp" type="image/webp" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="blendjam" />
+    <meta property="og:title" content="blendjam · Tiny studio. Mighty games." />
+    <meta
+      property="og:description"
+      content="Party games, pocket puzzles and 3D art by blendjam. Play in your browser, on Google Play and on itch.io."
+    />
+    <meta property="og:url" content="https://games.sanketlamsal.com.np/" />
+    <meta property="og:image" content="https://games.sanketlamsal.com.np/brand/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="font-family: sans-serif; padding: 2rem; color: white">
+        blendjam needs JavaScript to show its games. Find them on
+        <a style="color: #ffc83d" href="https://play.google.com/store/apps/dev?id=5924632279025801891">Google Play</a>
+        and <a style="color: #ffc83d" href="https://blendjam.itch.io/">itch.io</a>.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

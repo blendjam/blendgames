@@ -24,3 +24,7 @@ dist-ssr
 *.sw?
 .wrangler
 build/
+# Catalog API: local secrets and data
+.env
+server/.env
+server/data/

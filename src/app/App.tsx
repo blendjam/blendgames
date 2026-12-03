@@ -1,7 +1,12 @@
+import { CatalogProvider } from "@/components/CatalogProvider";
 import { AppRoutes } from "./routes";
 
 function App() {
-  return <AppRoutes />;
+  return (
+    <CatalogProvider>
+      <AppRoutes />
+    </CatalogProvider>
+  );
 }
 
 export default App;
