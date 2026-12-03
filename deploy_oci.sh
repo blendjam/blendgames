@@ -18,13 +18,14 @@ fi
 
 echo "==> Uploading $LOCAL_DIR to $HOST:$TMP_DIR"
 ssh "$HOST" "mkdir -p '$TMP_DIR'"
-scp -r "$LOCAL_DIR"/. "$HOST:$TMP_DIR/"
+scp -rq "$LOCAL_DIR"/. "$HOST:$TMP_DIR/"
 
 echo "==> Installing into $REMOTE_DIR"
 ssh -t "$HOST" "
   set -e
   sudo mkdir -p '$REMOTE_DIR'
-  sudo find '$REMOTE_DIR' -mindepth 1 -delete
+  # Keep hosted web builds in games/; replace everything else.
+  sudo find '$REMOTE_DIR' -mindepth 1 -maxdepth 1 ! -name games -exec rm -rf {} +
   sudo cp -a '$TMP_DIR'/. '$REMOTE_DIR'/
   sudo chown -R $WEB_USER:$WEB_USER '$REMOTE_DIR'
   sudo find '$REMOTE_DIR' -type d -exec chmod 755 {} +
