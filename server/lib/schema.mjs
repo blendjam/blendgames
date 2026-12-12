@@ -2,6 +2,8 @@
 // sent to the browser goes through normalizeCatalog(), so the frontend can
 // trust the shape and every URL in it.
 
+import crypto from "node:crypto";
+
 export const PLATFORMS = ["web", "android", "ios", "itch", "poki", "steam", "windows", "other"];
 export const PLAY_MODES = ["none", "redirect", "iframe"];
 export const STATUSES = ["released", "beta", "in-development", "coming-soon"];
@@ -254,6 +256,158 @@ export function normalizeSite(s) {
   };
 }
 
+// ---------------------------------------------------------------- link page (links.blendjam.net)
+
+const EMAIL = /^[^\s@<>"/]+@[^\s@<>"/]+\.[^\s@<>"/]+$/;
+
+/** A link-page address: an email becomes mailto:, a bare "gumroad.com/x" gets https://. Anything else → "". */
+export function linkUrl(v) {
+  let s = str(v, 2000);
+  if (!s) return "";
+  const email = s.replace(/^mailto:/i, "");
+  if (EMAIL.test(email)) return `mailto:${email}`;
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(s)) s = `https://${s.replace(/^\/+/, "")}`;
+  try {
+    const u = new URL(s);
+    if ((u.protocol !== "https:" && u.protocol !== "http:") || !u.hostname.includes(".")) return "";
+    return u.toString();
+  } catch {
+    return "";
+  }
+}
+
+/** What links.blendjam.net shows until the admin saves its own. */
+const DEFAULT_LINK_PAGE = {
+  title: "blendjam",
+  bio: "Tiny studio. Mighty games.",
+  showSocials: true,
+  links: [
+    { id: "momo", title: "Buy me a momo", url: "https://buymemomo.com/blendjam", subtitle: "", featured: true, hidden: false },
+    { id: "gumroad", title: "Gumroad shop", url: "https://blendjam.gumroad.com/", subtitle: "", featured: false, hidden: false },
+    { id: "creem", title: "Creem store", url: "https://www.creem.io/stores/blendjam", subtitle: "", featured: false, hidden: false },
+  ],
+};
+
+/** Keeps a list item's id if it's usable and unused, otherwise makes one. */
+function itemId(v, ids) {
+  let id = typeof v === "string" && /^[a-z0-9-]{1,40}$/.test(v) && !ids.has(v) ? v : "";
+  while (!id || ids.has(id)) id = crypto.randomBytes(4).toString("hex");
+  ids.add(id);
+  return id;
+}
+
+/** Link-page buttons: { id, title, url, subtitle, featured, hidden }. No title or no usable link → dropped. */
+function normalizeLinkItems(list, max) {
+  const links = [];
+  const ids = new Set();
+  for (const l of Array.isArray(list) ? list : []) {
+    if (!isObj(l)) continue;
+    const title = str(l.title, 80);
+    const url = linkUrl(l.url);
+    if (!title || !url) continue;
+    links.push({ id: itemId(l.id, ids), title, url, subtitle: str(l.subtitle, 120), featured: bool(l.featured), hidden: bool(l.hidden) });
+    if (links.length >= max) break;
+  }
+  return links;
+}
+
+export function normalizeLinkPage(v) {
+  if (!isObj(v)) return structuredClone(DEFAULT_LINK_PAGE);
+  return {
+    title: str(v.title, 60) || "blendjam",
+    bio: str(v.bio, 300),
+    showSocials: bool(v.showSocials, true),
+    links: normalizeLinkItems(v.links, 40),
+  };
+}
+
+// ---------------------------------------------------------------- channel pages (links.blendjam.net/<slug>)
+
+/** Paths links.blendjam.net already uses, or that would be confusing as a page's address. */
+const RESERVED_SLUGS = new Set(["admin", "api", "assets", "brand", "uploads", "channels", "catalog", "links", "preview", "new", "index", "static", "www", "favicon", "robots", "sitemap"]);
+
+/** A channel page's address: lowercase letters, digits and dashes, up to 40, not a reserved path. Else "". */
+export function channelSlug(v) {
+  const s = slugify(v).slice(0, 40).replace(/-+$/, "");
+  return s && !RESERVED_SLUGS.has(s) ? s : "";
+}
+
+/** What exists before the admin saves any channel page: infographinx. */
+const DEFAULT_CHANNEL_PAGES = [
+  {
+    slug: "infographinx",
+    name: "infographinx",
+    bio: "Motion-graphics explainers.",
+    avatar: "/channels/infographinx.jpg",
+    accent: "#3a6df0",
+    socials: [],
+    linksTitle: "",
+    links: [
+      { id: "youtube", title: "YouTube", url: "https://www.youtube.com/@infographinx", subtitle: "@infographinx", featured: true, hidden: false },
+      { id: "tiktok", title: "TikTok", url: "https://www.tiktok.com/@infographinx", subtitle: "@infographinx", featured: false, hidden: false },
+      { id: "instagram", title: "Instagram", url: "https://www.instagram.com/infographinx/", subtitle: "@infographinx", featured: false, hidden: false },
+    ],
+    productsTitle: "Products",
+    products: [],
+    disclosure: "",
+    hidden: false,
+  },
+];
+
+export function normalizeChannelPage(p, now = new Date().toISOString()) {
+  if (!isObj(p)) return null;
+  const name = str(p.name, 60);
+  const slug = channelSlug(p.slug || name);
+  if (!name || !slug) return null;
+
+  const socials = [];
+  const socialIds = new Set();
+  for (const s of Array.isArray(p.socials) ? p.socials : []) {
+    const url = linkUrl(isObj(s) ? s.url : s);
+    if (url && !socials.some((x) => x.url === url)) socials.push({ id: itemId(isObj(s) ? s.id : "", socialIds), url });
+    if (socials.length >= 12) break;
+  }
+
+  const products = [];
+  const productIds = new Set();
+  for (const x of Array.isArray(p.products) ? p.products : []) {
+    if (!isObj(x)) continue;
+    const title = str(x.title, 80);
+    const url = linkUrl(x.url);
+    if (!title || !url) continue;
+    products.push({ id: itemId(x.id, productIds), title, url, image: cleanUrl(x.image), price: str(x.price, 30), hidden: bool(x.hidden) });
+    if (products.length >= 60) break;
+  }
+
+  return {
+    slug,
+    name,
+    bio: str(p.bio, 300),
+    avatar: cleanUrl(p.avatar),
+    accent: hexColor(p.accent, "#3a6df0"),
+    socials,
+    linksTitle: str(p.linksTitle, 60),
+    links: normalizeLinkItems(p.links, 40),
+    productsTitle: str(p.productsTitle, 60),
+    products,
+    disclosure: str(p.disclosure, 300),
+    hidden: bool(p.hidden),
+    updatedAt: isoDate(p.updatedAt, now),
+  };
+}
+
+export function normalizeChannelPages(v) {
+  const now = new Date().toISOString();
+  if (!Array.isArray(v)) return DEFAULT_CHANNEL_PAGES.map((p) => normalizeChannelPage(p, now));
+  const out = [];
+  for (const p of v) {
+    const page = normalizeChannelPage(p, now);
+    if (page && !out.some((x) => x.slug === page.slug)) out.push(page);
+    if (out.length >= 50) break;
+  }
+  return out;
+}
+
 function uniqueById(list) {
   const seen = new Set();
   return list.filter((x) => {
@@ -273,6 +427,9 @@ export function normalizeCatalog(raw) {
     site: normalizeSite(c.site),
     games: uniqueById((Array.isArray(c.games) ? c.games : []).map((g) => normalizeGame(g, now))),
     artworks: uniqueById((Array.isArray(c.artworks) ? c.artworks : []).map((a) => normalizeArtwork(a, now))),
+    linkPage: normalizeLinkPage(c.linkPage),
+    // Rendered on the server (channel-page.mjs), so they're not part of the public catalog below.
+    channelPages: normalizeChannelPages(c.channelPages),
   };
 }
 
@@ -284,6 +441,7 @@ export function publicCatalog(c) {
     site: c.site,
     games: c.games.filter((g) => !g.hidden).map(({ sources: _s, ...g }) => g),
     artworks: c.artworks.filter((a) => !a.hidden),
+    linkPage: { ...c.linkPage, links: c.linkPage.links.filter((l) => !l.hidden) },
   };
 }
 

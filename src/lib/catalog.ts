@@ -80,12 +80,41 @@ export type SiteSettings = {
   heroArt: string[];
 };
 
+/** One button on the link-in-bio page. url is http(s) or mailto:. */
+export type LinkItem = { id: string; title: string; url: string; subtitle: string; featured: boolean; hidden: boolean };
+
+/** links.blendjam.net: the page behind the link in the social media bios. */
+export type LinkPage = { title: string; bio: string; showSocials: boolean; links: LinkItem[] };
+
+export type ChannelSocial = { id: string; url: string };
+export type ChannelProduct = { id: string; title: string; url: string; image: string; price: string; hidden: boolean };
+
+/** links.blendjam.net/<slug>: a channel's link page (e.g. infographinx), rendered by the API as plain HTML. */
+export type ChannelPage = {
+  slug: string;
+  name: string;
+  bio: string;
+  avatar: string;
+  accent: string;
+  socials: ChannelSocial[];
+  linksTitle: string;
+  links: LinkItem[];
+  productsTitle: string;
+  products: ChannelProduct[];
+  disclosure: string;
+  hidden: boolean;
+  updatedAt: string;
+};
+
 export type Catalog = {
   version: number;
   updatedAt: string;
   site: SiteSettings;
   games: Game[];
   artworks: Artwork[];
+  linkPage: LinkPage;
+  /** Only in the admin's copy: the public catalog leaves them out. */
+  channelPages?: ChannelPage[];
 };
 
 export const API_BASE: string = import.meta.env.VITE_API_BASE ?? "";
@@ -171,6 +200,17 @@ export function normalizeCatalog(raw: unknown): Catalog {
       .map((g) => normalizeGame(g))
       .filter((g): g is Game => !!g && !g.hidden),
     artworks: asArray<Artwork>(c.artworks).filter((a) => a && a.id && a.title && !a.hidden),
+    linkPage: normalizeLinkPage(c.linkPage),
+  };
+}
+
+function normalizeLinkPage(raw: Partial<LinkPage> | undefined): LinkPage {
+  const p = raw && typeof raw === "object" ? raw : {};
+  return {
+    title: asString(p.title) || "blendjam",
+    bio: asString(p.bio),
+    showSocials: p.showSocials !== false,
+    links: asArray<LinkItem>(p.links).filter((l) => l && l.id && l.title && l.url && !l.hidden),
   };
 }
 

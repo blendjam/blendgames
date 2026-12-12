@@ -24,8 +24,8 @@ echo "==> Installing into $REMOTE_DIR"
 ssh -t "$HOST" "
   set -e
   sudo mkdir -p '$REMOTE_DIR'
-  # Keep hosted web builds in games/; replace everything else.
-  sudo find '$REMOTE_DIR' -mindepth 1 -maxdepth 1 ! -name games -exec rm -rf {} +
+  # Replace the whole site. (Standalone games live in /var/www/games/hosted: ./deploy_game.sh.)
+  sudo find '$REMOTE_DIR' -mindepth 1 -maxdepth 1 -exec rm -rf {} +
   sudo cp -a '$TMP_DIR'/. '$REMOTE_DIR'/
   sudo chown -R $WEB_USER:$WEB_USER '$REMOTE_DIR'
   sudo find '$REMOTE_DIR' -type d -exec chmod 755 {} +

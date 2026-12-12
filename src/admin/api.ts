@@ -1,4 +1,4 @@
-import { API_BASE, type Artwork, type Catalog, type Game, type SiteSettings } from "@/lib/catalog";
+import { API_BASE, type Artwork, type Catalog, type ChannelPage, type Game, type LinkPage, type SiteSettings } from "@/lib/catalog";
 
 const TOKEN_KEY = "blendjam.admin.token";
 
@@ -71,6 +71,11 @@ export const api = {
   deleteArtwork: (id: string) => request<Catalog>(`/api/admin/artworks/${enc(id)}`, { method: "DELETE" }),
 
   saveSite: (site: SiteSettings) => request<Catalog>("/api/admin/site", { method: "PUT", body: { site } }),
+  saveLinks: (linkPage: LinkPage) => request<Catalog>("/api/admin/links", { method: "PUT", body: { linkPage } }),
+  /** `slug` is the page's current address (a new one creates it); the page's own slug may rename it. */
+  saveChannel: (slug: string, page: ChannelPage) => request<Catalog>(`/api/admin/channels/${enc(slug)}`, { method: "PUT", body: { page } }),
+  deleteChannel: (slug: string) => request<Catalog>(`/api/admin/channels/${enc(slug)}`, { method: "DELETE" }),
+  previewChannel: (page: ChannelPage) => request<{ html: string }>("/api/admin/channels/preview", { method: "POST", body: { page } }),
   restore: (catalog: unknown) => request<Catalog>("/api/admin/catalog", { method: "PUT", body: { catalog } }),
 
   import: (source: ImportSource, input: string, target: "game" | "artwork" = "game") =>
