@@ -1,4 +1,4 @@
-# blendjam: games.sanketlamsal.com.np
+# blendjam: blendjam.net
 
 The blendjam studio site: party games, Android games and 3D art, plus an admin
 panel ("Jam Kitchen") for keeping the catalog up to date.
@@ -12,6 +12,14 @@ panel ("Jam Kitchen") for keeping the catalog up to date.
 | `/art` | 3D work: showreel, gallery, commissions |
 | `/about` | The studio and the toolbox |
 | `/admin` | Admin panel (password protected) |
+
+Two more addresses on the same server:
+
+| Address | What's there |
+| --- | --- |
+| `links.blendjam.net` | The link-in-bio page for Instagram and other bios (`links.html`, its own small bundle with no ads). Edited in the admin under **Link page**. |
+| `links.blendjam.net/<name>` | A link page per channel, e.g. `/infographinx`: plain HTML the API renders (`server/lib/channel-page.mjs`), no scripts or web fonts, so it opens fast on slow phones. Edited in the admin under **Channel pages**. |
+| `game.blendjam.net/<game>/` | Standalone web builds (Godot exports…), uploaded with `./deploy_game.sh <folder> <game>`. |
 
 The site is a Vite + React app. The catalog (games, artworks, site settings)
 comes from a small Node API in `server/` that has no npm dependencies and stores
@@ -49,6 +57,15 @@ If the API isn't running, the site still works: it falls back to
   wins over itch.io, which wins over a plain link, and games you created by hand
   only get their empty fields filled.
 - **3D Art**: add YouTube videos (or pick from your latest uploads) and images.
+- **Link page**: the title, bio and links of `links.blendjam.net`, with a live
+  phone preview. Add, reorder, highlight (yellow) or hide links; the icon comes
+  from the address (Gumroad, Ko-fi, YouTube…). Saving publishes it: no deploy.
+- **Channel pages**: a link page per channel at `links.blendjam.net/<name>`
+  (infographinx is the first). Name, address, bio, logo, colour, social icons,
+  links and product cards (affiliate links with a picture and price), plus an
+  affiliate note. The phone preview is the real page, rendered by the API. New
+  page makes another one; saving publishes it: no deploy. Small logos you want in
+  the repo go in `public/channels/`; otherwise upload them in the editor.
 - **Site & socials**: headline, intro, toolbox, social links, commissions status.
 - **Backup**: download the catalog as JSON, or restore one. Restore also accepts
   the old `games.json` format.
@@ -70,6 +87,8 @@ Both pieces go to the same server, so the site and the API share one origin.
 | Static site (`build/`) | `/var/www/games/blendgames` | `npm run deploy:oci` |
 | API (`server/`) | `/opt/blendjam-api`, systemd unit `blendjam-api` | `npm run deploy:api` |
 | Catalog data, uploads, backups | `/var/lib/blendjam` | not touched by deploys |
+| Standalone games | `/var/www/games/hosted/<game>` | `./deploy_game.sh <folder> <game>` |
+| nginx, firewall | `deploy/nginx-games.conf`, `deploy/cloudflare-origin.sh` | by hand (see the files' headers) |
 
 Both scripts use the ssh alias `oci`. To use another host, run them with
 `HOST=user@ip`.
@@ -96,6 +115,10 @@ timestamped backup (the last 30) in `/var/lib/blendjam/backups/`.
 ### Day to day
 
 - **New game or edit**: use `/admin`. No deploy needed.
+- **Link page**: `/admin/links`. No deploy needed.
+- **Channel pages** (`links.blendjam.net/<name>`): `/admin/channels`. No deploy needed.
+- **New web build of a game**: `./deploy_game.sh <export folder> <game>`, then set
+  its Play URL in the admin to `https://game.blendjam.net/<game>/`.
 - **Site code changed**: `npm run deploy:oci`.
 - **API code changed**: `npm run deploy:api`.
 - **Logs**: `sudo journalctl -u blendjam-api -f`.

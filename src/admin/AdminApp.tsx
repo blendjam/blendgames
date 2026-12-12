@@ -6,6 +6,8 @@ import {
   GameControllerIcon,
   GearSixIcon,
   InfoIcon,
+  LinkSimpleIcon,
+  BroadcastIcon,
   LockKeyIcon,
   MagicWandIcon,
   SignOutIcon,
@@ -24,6 +26,8 @@ import ArtTab from "./ArtTab";
 import BackupTab from "./BackupTab";
 import GamesTab from "./GamesTab";
 import ImportTab from "./ImportTab";
+import LinksTab from "./LinksTab";
+import ChannelsTab from "./ChannelsTab";
 import SiteTab from "./SiteTab";
 
 type Toast = { id: number; message: string; kind: ToastKind };
@@ -138,6 +142,8 @@ export default function AdminApp() {
               { to: "/admin", label: "Games", Icon: GameControllerIcon, end: true, count: ctx.catalog.games.length },
               { to: "/admin/import", label: "Import", Icon: MagicWandIcon },
               { to: "/admin/art", label: "3D Art", Icon: CubeIcon, count: ctx.catalog.artworks.length },
+              { to: "/admin/links", label: "Link page", Icon: LinkSimpleIcon, count: ctx.catalog.linkPage?.links.length },
+              { to: "/admin/channels", label: "Channel pages", Icon: BroadcastIcon, count: ctx.catalog.channelPages?.length },
               { to: "/admin/site", label: "Site & socials", Icon: GearSixIcon },
               { to: "/admin/backup", label: "Backup", Icon: DownloadSimpleIcon },
             ].map(({ to, label, Icon, end, count }) => (
@@ -164,6 +170,9 @@ export default function AdminApp() {
               <Route index element={<GamesTab />} />
               <Route path="import" element={<ImportTab />} />
               <Route path="art" element={<ArtTab />} />
+              <Route path="links" element={<LinksTab />} />
+              <Route path="channels" element={<ChannelsTab />} />
+              <Route path="channels/:slug" element={<ChannelsTab />} />
               <Route path="site" element={<SiteTab />} />
               <Route path="backup" element={<BackupTab />} />
               <Route path="*" element={<Navigate to="/admin" replace />} />

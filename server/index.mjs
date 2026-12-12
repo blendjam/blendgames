@@ -2,7 +2,7 @@
 //
 //   ADMIN_PASSWORD=...  SESSION_SECRET=...  DATA_DIR=/var/www/games/data  node server/index.mjs
 //
-// Public:  GET /api/catalog, GET /uploads/<file>
+// Public:  GET /api/catalog, GET /uploads/<file>, GET /api/pages/<slug> (a channel page, as HTML)
 // Admin:   everything under /api/admin (Bearer token from POST /api/admin/login)
 
 import crypto from "node:crypto";
@@ -12,6 +12,7 @@ import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createAuth } from "./lib/auth.mjs";
+import { renderChannelPage, renderNotFound } from "./lib/channel-page.mjs";
 import {
   fetchYouTubeFeed,
   importAnyUrl,
@@ -20,7 +21,15 @@ import {
   runImport,
 } from "./lib/importers.mjs";
 import { FetchError } from "./lib/safe-fetch.mjs";
-import { mergeGame, normalizeArtwork, normalizeCatalog, normalizeGame, normalizeSite } from "./lib/schema.mjs";
+import {
+  mergeGame,
+  normalizeArtwork,
+  normalizeCatalog,
+  normalizeChannelPage,
+  normalizeGame,
+  normalizeLinkPage,
+  normalizeSite,
+} from "./lib/schema.mjs";
 import { createStore } from "./lib/store.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -56,6 +65,21 @@ function send(res, status, data, headers = {}) {
     ...headers,
   });
   res.end(JSON.stringify(data));
+}
+
+// Channel pages are complete documents with inline CSS and no scripts: the policy allows exactly that.
+const PAGE_CSP = "default-src 'none'; img-src 'self' https: data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+
+function sendHtml(res, status, html, headers = {}) {
+  res.writeHead(status, {
+    "content-type": "text/html; charset=utf-8",
+    "cache-control": status === 200 ? "public, max-age=60" : "no-store",
+    "x-content-type-options": "nosniff",
+    "content-security-policy": PAGE_CSP,
+    "referrer-policy": "strict-origin-when-cross-origin",
+    ...headers,
+  });
+  res.end(html);
 }
 
 function readBody(req, limit) {
@@ -163,6 +187,13 @@ route("GET", /^\/api\/catalog$/, (_req, res) => {
 });
 
 route("GET", /^\/uploads\/([^/]+)$/, (_req, res, [name]) => serveUpload(res, name));
+
+// links.blendjam.net/<slug>: nginx sends it here.
+route("GET", /^\/api\/pages\/([a-z0-9-]+)$/, (_req, res, [slug]) => {
+  const page = store.get().channelPages.find((p) => p.slug === slug && !p.hidden);
+  if (page) sendHtml(res, 200, renderChannelPage(page));
+  else sendHtml(res, 404, renderNotFound());
+});
 
 route("POST", /^\/api\/admin\/login$/, async (req) => {
   const ip = clientIp(req);
@@ -321,6 +352,64 @@ route(
     ytCache = { channel: "", at: 0, videos: [] };
     return store.update((c) => ({ ...c, site }));
   },
+  { admin: true },
+);
+
+// The link-in-bio page at links.blendjam.net: its title, bio and links.
+route(
+  "PUT",
+  /^\/api\/admin\/links$/,
+  async (req) => {
+    const { linkPage } = await readJson(req, 200_000);
+    if (!linkPage || typeof linkPage !== "object" || Array.isArray(linkPage)) throw new HttpError(400, "Send the link page.");
+    const next = normalizeLinkPage(linkPage);
+    return store.update((c) => ({ ...c, linkPage: next }));
+  },
+  { admin: true },
+);
+
+// Channel pages (links.blendjam.net/<slug>). The slug in the path is the page's current address,
+// so a save can rename it; a slug nobody has yet creates the page.
+route(
+  "POST",
+  /^\/api\/admin\/channels\/preview$/,
+  async (req) => {
+    const page = normalizeChannelPage((await readJson(req, 300_000)).page);
+    if (!page) throw new HttpError(400, "A page needs a name.");
+    return { html: renderChannelPage(page, { preview: true }) };
+  },
+  { admin: true },
+);
+
+route(
+  "PUT",
+  /^\/api\/admin\/channels\/([a-z0-9-]+)$/,
+  async (req, _res, [slug]) => {
+    const { page } = await readJson(req, 300_000);
+    const incoming = normalizeChannelPage(page);
+    if (!incoming) throw new HttpError(400, "A page needs a name and an address (letters, digits and dashes; not a reserved word like admin).");
+    return store.update((c) => {
+      const idx = c.channelPages.findIndex((p) => p.slug === slug);
+      const clash = c.channelPages.findIndex((p) => p.slug === incoming.slug);
+      if (clash !== -1 && clash !== idx) throw new HttpError(409, `Another page already uses links.blendjam.net/${incoming.slug}.`);
+      const next = { ...incoming, updatedAt: new Date().toISOString() };
+      if (idx === -1) c.channelPages.push(next);
+      else c.channelPages[idx] = next;
+      return c;
+    });
+  },
+  { admin: true },
+);
+
+route(
+  "DELETE",
+  /^\/api\/admin\/channels\/([a-z0-9-]+)$/,
+  (_req, _res, [slug]) =>
+    store.update((c) => {
+      if (!c.channelPages.some((p) => p.slug === slug)) throw new HttpError(404, "No such page.");
+      c.channelPages = c.channelPages.filter((p) => p.slug !== slug);
+      return c;
+    }),
   { admin: true },
 );
 

@@ -12,6 +12,13 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
     outDir: "build",
+    rollupOptions: {
+      // links.html is links.blendjam.net: its own small bundle, without the site's router or ads.
+      input: {
+        main: path.resolve(__dirname, "index.html"),
+        links: path.resolve(__dirname, "links.html"),
+      },
+    },
   },
   server: {
     allowedHosts: ["dev.sanketlamsal.com.np"],
